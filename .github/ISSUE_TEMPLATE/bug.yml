@@ -1,0 +1,35 @@
+name: Bug report
+description: Describe a problem you reproduced with fictional data.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Public issue. For vulnerabilities use the Security tab. No logs, attachments or reports."
+  - type: input
+    id: version
+    attributes:
+      label: CLI version and platform
+      placeholder: "Version number, Linux or WSL2"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps using a disposable example
+      description: Use invented names such as atlas and web. Omit real paths and command output.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior
+      description: Summarize the difference in your own words.
+    validations:
+      required: true
+  - type: checkboxes
+    id: review
+    attributes:
+      label: Public disclosure
+      options:
+        - label: I can publish this example and have removed private data and attachments.
+          required: true

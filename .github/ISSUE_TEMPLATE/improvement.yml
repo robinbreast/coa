@@ -1,0 +1,28 @@
+name: Improvement
+description: Suggest a change to the CLI or documentation.
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: "Public issue. Use fictional examples only. No attachments or diagnostic reports."
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: Describe the difficult step using a generic example.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would make this easier?
+      description: Include a way to tell whether the change helped.
+    validations:
+      required: true
+  - type: checkboxes
+    id: review
+    attributes:
+      label: Public disclosure
+      options:
+        - label: I can publish this example and have removed private data and attachments.
+          required: true
