@@ -11,6 +11,22 @@ stay on that developer’s machine.
 > There is no public installer yet. The examples below require an approved
 > installation of `coa`. Cloning this repository only downloads the guide.
 
+### Already have coa?
+
+Run `coa --version` and `coa --help`. Older builds without `self`
+require the instructions supplied with that installation.
+
+- **Compiled Linux preview:** On builds with online updates enabled,
+  `coa self check` contacts GitHub. To check offline, use
+  `coa self check --from "$DIR"` with a signed release directory.
+  `coa self update --version VERSION --from "$DIR"` previews an exact
+  upgrade or downgrade from that directory.
+- **Private Python installation:** `coa self check` shows local update instructions.
+  Use the verified wheel and digest supplied by your administrator.
+
+Review backup requirements before approving a change. No public update is available yet.
+Do not install a similarly named package from a registry.
+
 ![Four steps: preview atlas, create its Git repository, confirm the local web binding, and verify web is active](docs/demo.gif)
 
 *Illustrated terminal demo with selected output from a disposable workspace.
@@ -77,11 +93,35 @@ Keep local state, credentials and private notes out of Git. Commit only
 approved material, then run `coa sync --root .` from `atlas`. Other
 developers run `coa setup` against their own checkouts.
 
+### 5. Check what the next task can reuse
+
+On supported builds, use `coa finished ID` to review the private result
+and optional lesson. `coa resume ID --lessons` shows matching reminders
+for an active task. A private draft stays on your machine.
+
+Before sharing advice, test it on a second example and a case where it
+should fail. Write only the reusable guidance in `atlas`, review the diff,
+commit it and sync. Check `coa search --here --kind doc --query "empty search"`
+from a clean, configured clone. Correct or withdraw advice through Git.
+
+For private team review, run `coa improvement list --root .` in `atlas` to see local
+proposals. Use your team's approved review process for sharing them.
+Keep companion proposals and their decision receipts out of public issues.
+
 ## Give feedback
 
-Use **Issues → New issue** for a reproducible bug or a suggested improvement.
+Use **Issues → New issue** or check `coa feedback --help` for terminal
+submission. On builds that list `issue`, run:
+
+```sh
+coa feedback issue
+```
+
+Choose a bug, an improvement or one saved draft. Review the text locally,
+then verify the GitHub account and destination before posting. The command
+prints the issue link after GitHub confirms publication.
 Read the [feedback guidelines](CONTRIBUTING.md) first. Use fictional examples.
 **Never post diagnostic exports, logs, screenshots or work data.**
-`coa feedback` opens a local menu; it does not submit a GitHub issue.
+`coa feedback` alone opens the local menu and never submits an issue.
 
 For vulnerabilities, follow the [security policy](SECURITY.md).
