@@ -5,6 +5,31 @@ apply to an approved compiled Linux preview with `coa self` support.
 Cloning this repository or pulling changes to `main` only updates the
 documentation. The launcher looks for signed assets on GitHub Releases.
 
+## Install a verified Linux preview with uv
+
+When available, download the `coa_offline-…whl` platform wheel from this
+repository's GitHub Releases. Use the release verification instructions
+and an independently trusted key to verify the signed inventory and wheel
+digest before installation. Stop if verification is unavailable or fails.
+Do not install by package name from an index.
+
+Use x86-64 Linux with glibc 2.36 or newer, `uv` and an existing Python
+3.11 or newer. Check `command -v coa` first. If it finds an existing
+installation, check its update instructions before making changes.
+Set `WHEEL` to the absolute path of the verified local wheel:
+
+```sh
+uv tool install --no-config --offline --no-index --no-build --no-python-downloads \
+  --link-mode copy "$WHEEL"
+export PATH="$(uv tool dir --bin --offline --no-config):$PATH"
+coa --version
+coa self status
+```
+
+The wheel installs the compiled launcher. The standalone archive offers
+the same launcher without requiring Python. Both use `coa self update`
+to switch runtimes. `uv tool upgrade` does not manage the active runtime.
+
 ## Check your installation
 
 ```sh

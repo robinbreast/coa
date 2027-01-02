@@ -17,8 +17,8 @@ Run `coa --version` and `coa --help`. Older builds without `self`
 require the instructions supplied with that installation.
 
 - **Compiled Linux preview:** `coa self status` shows the active runtime.
-  See [Check, update and roll back](docs/updates.md) for the online and
-  offline commands, including exact version selection.
+  See [Install with uv, update and roll back](docs/updates.md) for the
+  planned GitHub Releases installation and exact version selection.
 - **Private Python installation:** `coa self check` shows local update instructions.
   Use the verified wheel and digest supplied by your administrator.
 
