@@ -16,11 +16,9 @@ stay on that developer’s machine.
 Run `coa --version` and `coa --help`. Older builds without `self`
 require the instructions supplied with that installation.
 
-- **Compiled Linux preview:** On builds with online updates enabled,
-  `coa self check` contacts GitHub. To check offline, use
-  `coa self check --from "$DIR"` with a signed release directory.
-  `coa self update --version VERSION --from "$DIR"` previews an exact
-  upgrade or downgrade from that directory.
+- **Compiled Linux preview:** `coa self status` shows the active runtime.
+  See [Check, update and roll back](docs/updates.md) for the online and
+  offline commands, including exact version selection.
 - **Private Python installation:** `coa self check` shows local update instructions.
   Use the verified wheel and digest supplied by your administrator.
 
