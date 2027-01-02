@@ -20,13 +20,15 @@ Set `WHEEL` to the absolute path of the verified local wheel:
 
 ```sh
 uv tool install --no-config --offline --no-index --no-build --no-python-downloads \
-  --link-mode copy "$WHEEL"
-export PATH="$(uv tool dir --bin --offline --no-config):$PATH"
-coa --version
-coa self status
+  --link-mode copy "$WHEEL" &&
+  bin=$(uv tool dir --bin --offline --no-config) &&
+  test -n "$bin" &&
+  "$bin/coa" --version &&
+  "$bin/coa" self status &&
+  export PATH="$bin:$PATH"
 ```
 
-The wheel installs the compiled launcher. The standalone archive offers
+Stop if any step fails. The wheel installs the compiled launcher. The standalone archive offers
 the same launcher without requiring Python. Both use `coa self update`
 to switch runtimes. `uv tool upgrade` does not manage the active runtime.
 
